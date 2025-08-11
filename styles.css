@@ -1,0 +1,156 @@
+/* Basic reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Animated gradient background */
+.calc-app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(-45deg, #0f172a, #001219, #0a192f, #001d3d);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  padding: 2rem;
+  gap: 1rem;
+  color: #e6eef6;
+}
+
+/* Floating title */
+.calc-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #00f2fe;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* Calculator shell */
+.calculator {
+  width: min(420px, 95vw);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 -3px 8px rgba(255,255,255,0.02);
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease;
+}
+.calculator:hover {
+  transform: scale(1.02);
+}
+
+/* Display */
+.display {
+  height: 84px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  font-size: 32px;
+  font-weight: 600;
+  color: #f8fafc;
+  letter-spacing: 0.6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.4);
+}
+
+/* Buttons grid */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Buttons base */
+.btn {
+  height: 62px;
+  border: none;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  color: #e6eef6;
+  box-shadow: 0 6px 14px rgba(2,6,23,0.45);
+  transition: transform .15s ease, box-shadow .15s ease, background 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(255,255,255,0.12);
+}
+
+/* Active press effect */
+.btn:active {
+  transform: translateY(1px) scale(.98);
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.4);
+}
+
+/* Special styles */
+.btn.op {
+  background: linear-gradient(180deg,#ff8a00,#ff6b00);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255,107,0,0.3);
+}
+.btn.op:hover {
+  box-shadow: 0 0 10px rgba(255,140,0,0.7);
+}
+
+.btn.equal {
+  grid-column: 4;
+  height: 62px;
+  background: linear-gradient(180deg,#00c6ff,#0072ff);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0,114,255,0.3);
+}
+.btn.equal:hover {
+  box-shadow: 0 0 12px rgba(0,114,255,0.7);
+}
+
+/* Zero button wider */
+.btn.zero {
+  grid-column: 1 / span 2;
+  text-align: left;
+  padding-left: 22px;
+}
+
+/* Control buttons */
+.btn.control {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  color: #dbeafe;
+}
+
+/* Focus accessibility */
+.btn:focus {
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
+}
+
+/* Footer */
+.credit {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #9fb3cf;
+}
+
+/* Small screens tweak */
+@media (max-width: 420px) {
+  .display { font-size: 28px; height: 70px; }
+  .btn { height: 56px; font-size: 18px; }
+}
+
+/* Keyframes for animated gradient */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
